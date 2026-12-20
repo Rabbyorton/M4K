@@ -101,6 +101,7 @@
 
   .note{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:16px 20px;color:var(--muted);font-size:15px;margin-top:18px}
   .note strong{color:var(--text)}
+  .note code{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px;color:var(--text);word-break:break-all}
   .req{color:var(--muted);font-size:14.5px;margin:0 0 12px}
   .req strong{color:var(--text)}
   .checksum{margin-top:14px;color:var(--faint);font-size:12.5px}
@@ -217,7 +218,7 @@
       </div>
       <div class="feature">
         <h3>Custom Filters</h3>
-        <p>NM4K is M4K's Anime4K-style shader upscaling preset — Off, Fast, or HQ — sharpening and upscaling video in real time. Plus individual shader toggles and your own .glsl shaders. Also available from the right-click menu, with Presets and Individual Shaders in separate sections.</p>
+        <p><strong>NM4K</strong> is M4K's anime upscaling shader chain — Off, Fast, or HQ. <em>Fast</em> is tuned for integrated Intel graphics; <em>HQ</em> gives the best picture but may drop frames on weaker PCs. Plus individual shader toggles and your own .glsl shaders. Also available from the right-click menu, with Presets and Individual Shaders in separate sections.</p>
       </div>
       <div class="feature">
         <h3>Playback tools</h3>
@@ -273,7 +274,7 @@
       </div>
       <div class="feature">
         <h3>Player settings from the phone</h3>
-        <p>General, Phone Remote &amp; Default, Video, Audio &amp; Subtitles, and Custom Filters — plus themes and color tuning. Changes you make on the phone apply in the player instantly.</p>
+        <p>General, Phone Remote &amp; Default, Video, Audio &amp; Subtitles, and Custom Filters — plus themes and color tuning. Changes you make on the phone apply in the player <strong>live</strong>: no restart, no walking to the PC.</p>
       </div>
       <div class="feature">
         <h3>Volume buttons</h3>
@@ -285,7 +286,7 @@
       </div>
     </div>
 
-    <p class="note"><strong>Pairing security:</strong> only a phone paired with your pairing code can connect and control the player — including the touchpad mouse control. Keep your pairing code private, and only pair phones you trust.</p>
+    <p class="note"><strong>Pairing security:</strong> only phones paired with your code can control the player — including the touchpad mouse control. Keep the code private, only pair phones you trust, and use the remote on a network you trust.</p>
 
     <div class="phones">
       <figure>
@@ -317,7 +318,7 @@
     <div class="install">
       <div class="card">
         <h3>M4K Player — Windows</h3>
-        <p class="req"><strong>Requires:</strong> Windows 10 or 11, 64-bit.</p>
+        <p class="req"><strong>Requires:</strong> Windows 10 or 11 (64-bit). Tested on Windows 11.</p>
         <ol>
           <li>Click the download button below. <code>M4K-Setup.exe</code> downloads directly.</li>
           <li>Run the installer. It installs per user, no admin required.</li>
@@ -329,7 +330,7 @@
       </div>
       <div class="card">
         <h3>M4K Remote — Android</h3>
-        <p class="req"><strong>Requires:</strong> Android 8.0 or newer.</p>
+        <p class="req"><strong>Requires:</strong> Android 8.0 or newer. Phone and PC must be on the same Wi-Fi network.</p>
         <ol>
           <li>Click the download button below. <code>M4K-Remote-v2.2.apk</code> downloads directly; install it.</li>
           <li>Allow the notification permission, unrestricted battery and Autostart when asked, so minimizing the app does not disconnect it.</li>
@@ -339,7 +340,7 @@
         <p class="checksum">SHA-256 checksum<code>7abe5f1b021351a1ce8de5d5b0da80791f49781e293b0f781f2275e6dc62d0de</code></p>
       </div>
     </div>
-    <p class="note"><strong>About install warnings:</strong> M4K isn't code-signed with a commercial certificate, so Windows SmartScreen may show an "unknown publisher" warning — click <strong>More info → Run anyway</strong> to continue. On Android, you may need to allow "install unknown apps" for your browser or file manager. You can verify either download against the SHA-256 checksum above.</p>
+    <p class="note"><strong>If you see a warning:</strong> The Windows installer isn't code-signed yet, so Windows SmartScreen may say "unknown publisher" — choose <strong>More info → Run anyway</strong> to continue. The Android APK is signed with the developer's key, but because it isn't installed from an app store, Android will ask you to allow installing from this source ("install unknown apps") for your browser or file manager. You can verify either download against its SHA-256 checksum above — in PowerShell: <code>Get-FileHash .\M4K-Setup.exe</code></p>
   </section>
 
   <section id="developer">
@@ -353,8 +354,9 @@
 
   <section id="credits" class="credits">
     <h2>Open source &amp; credits</h2>
-    <p>M4K Player is built on the <a href="https://mpv.io" target="_blank" rel="noopener">mpv</a> media player engine, which uses <a href="https://ffmpeg.org" target="_blank" rel="noopener">FFmpeg</a> for decoding. mpv is free software licensed under the GNU General Public License (GPLv2 or later; libmpv under the LGPLv2.1 or later), and FFmpeg is licensed under the LGPLv2.1 or later (with some parts under the GPL). Their source code is available from <a href="https://github.com/mpv-player/mpv" target="_blank" rel="noopener">github.com/mpv-player/mpv</a> and <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener">ffmpeg.org</a>.</p>
-    <p>M4K Player and M4K Remote © 2026 Rabby Orton. M4K is free software licensed under the <a href="https://github.com/Rabbyorton/M4K/blob/main/LICENSE" target="_blank" rel="noopener">GNU General Public License v3.0 (GPLv3)</a> — see the <a href="https://github.com/Rabbyorton/M4K/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a> file in the repository for the full text.</p>
+    <p>M4K Player is built on the <a href="https://mpv.io" target="_blank" rel="noopener">mpv</a> media player engine, which uses <a href="https://ffmpeg.org" target="_blank" rel="noopener">FFmpeg</a> for decoding. mpv is free software licensed under the GNU General Public License (GPLv2 or later, or LGPLv2.1 or later depending on how it is built), and FFmpeg is licensed under the LGPLv2.1 or later (with some parts under the GPL). Their source code is available from <a href="https://github.com/mpv-player/mpv" target="_blank" rel="noopener">github.com/mpv-player/mpv</a> and <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener">ffmpeg.org</a>.</p>
+    <p>M4K Player and M4K Remote © 2026 Rabby Orton. M4K is free software licensed under the <a href="https://github.com/Rabbyorton/M4K/blob/main/LICENSE" target="_blank" rel="noopener">GNU General Public License v3.0 (GPLv3)</a> — see the <a href="https://github.com/Rabbyorton/M4K/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a> file in the repository for the full text. The player's interface uses <a href="https://www.electronjs.org" target="_blank" rel="noopener">Electron</a> (MIT license, with Chromium and other third-party components under their own licenses). The NM4K shader chain and any bundled shaders keep their original authors' licenses, listed in THIRD-PARTY-NOTICES.</p>
+    <p>Anime and screenshots shown belong to their respective owners.</p>
   </section>
 
 </main>
