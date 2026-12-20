@@ -1,0 +1,90 @@
+THIRD-PARTY NOTICES
+===================
+
+M4K is free software licensed under the GNU General Public License,
+version 3.0 (GPL-3.0). See the LICENSE file in this repository:
+https://github.com/Rabbyorton/M4K/blob/main/LICENSE
+
+M4K uses, bundles, or interoperates with the third-party components
+credited below. Those components remain the property of their respective
+copyright holders and are licensed under their own licenses, not under
+M4K's GPL-3.0 license. Nothing in this file changes those licenses.
+No endorsement by the projects below is implied.
+
+----------------------------------------------------------------------
+1. mpv
+----------------------------------------------------------------------
+Use in M4K: video playback engine.
+Copyright: the mpv contributors.
+License: GNU General Public License, version 2 or later
+  (GPL-2.0-or-later), subject to the build configuration; see the
+  upstream license and copyright files for the exact terms that apply
+  to a given build.
+Website: https://mpv.io/
+Source code: https://github.com/mpv-player/mpv
+License text: https://github.com/mpv-player/mpv/blob/master/LICENSE.GPL
+Copyright notices: https://github.com/mpv-player/mpv/blob/master/Copyright
+
+----------------------------------------------------------------------
+2. FFmpeg
+----------------------------------------------------------------------
+Use in M4K: media decoding, encoding, and processing libraries used
+  directly and/or through mpv.
+Copyright: the FFmpeg contributors.
+License: GNU Lesser General Public License, version 2.1 or later
+  (LGPL-2.1-or-later). Optional components of FFmpeg are available
+  under the GNU General Public License; enabling those components
+  can subject the resulting build to GPL terms. See FFmpeg's legal
+  page for the terms that apply to a given build.
+Website: https://ffmpeg.org/
+Source code: https://ffmpeg.org/download.html#get-sources
+  (also mirrored at https://github.com/FFmpeg/FFmpeg)
+License information: https://ffmpeg.org/legal.html
+License text: https://github.com/FFmpeg/FFmpeg/blob/master/LICENSE.md
+
+FFmpeg is a trademark of Fabrice Bellard.
+
+----------------------------------------------------------------------
+3. Electron
+----------------------------------------------------------------------
+Use in M4K: desktop application shell / runtime.
+Copyright: the Electron contributors and other Chromium and Node.js
+  contributors, as noted in the upstream notices.
+License: MIT License.
+Website: https://www.electronjs.org/
+Source code: https://github.com/electron/electron
+License text: https://github.com/electron/electron/blob/main/LICENSE
+
+Electron bundles Chromium, Node.js, and other components under their
+own licenses. Their notices are included with Electron distributions
+(for example in LICENSES.chromium.html) and must be retained when
+redistributing Electron binaries.
+
+----------------------------------------------------------------------
+4. Anime4K shaders
+----------------------------------------------------------------------
+Use in M4K: real-time anime upscaling shaders and shader presets,
+  including the bundled NM4K/Anime4K shader variants used by M4K's
+  upscaling modes.
+Copyright: bloc97 and the Anime4K contributors; adapted and bundled
+  shader files may carry additional copyright notices in their file
+  headers, which must be retained.
+License: MIT License.
+Source code: https://github.com/bloc97/Anime4K
+License text: https://github.com/bloc97/Anime4K/blob/master/LICENSE
+
+----------------------------------------------------------------------
+5. Other shaders and components
+----------------------------------------------------------------------
+Any other shader files, libraries, fonts, icons, or assets included
+with M4K remain under the licenses stated in their own files or
+accompanying notices. Copyright and permission notices in individual
+files must be preserved when those files are copied or redistributed.
+
+----------------------------------------------------------------------
+Corresponding source
+----------------------------------------------------------------------
+Source code for each component above is available at the source links
+listed for that component. When distributing M4K binaries that include
+GPL- or LGPL-licensed components, provide or offer the corresponding
+source code for those components as required by their licenses.
