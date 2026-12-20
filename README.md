@@ -56,6 +56,114 @@ chapters, high-quality scaling, and NM4K upscaling, with a clean modern UI.
 - **More** — PiP, fullscreen, screenshot gallery, sleep timer, Open Stream
   URL, customizable keyboard shortcuts.
 
+
+---
+
+## Requirements
+
+| Component | Requirement |
+| --- | --- |
+| M4K Player | Windows 11 (x64), current release **v3.2.4** |
+| M4K Remote | Android phone, current release **v2.2** |
+| Remote connection | Phone and PC on the **same Wi-Fi / local network (LAN)** |
+| Graphics | A capable GPU is recommended for NM4K **HQ**, HDR styles, ambient mode, and other shaders. Use NM4K **Fast** or **Off** on weaker or integrated graphics. |
+| Downloads | Player installer is about 81.8 MB; Remote APK is about 2.44 MB |
+
+No account is needed to pair the Remote: open **Settings → General → Phone Remote** in the Player, then enter the PC IP address and 6-digit pairing code shown there in the Android app.
+
+Building from source has additional tooling requirements — see [BUILD-REQUIREMENTS.md](BUILD-REQUIREMENTS.md).
+
+## Download integrity (SHA-256 checksums)
+
+Download only from the official [Releases](https://github.com/Rabbyorton/M4K/releases) page, and verify the SHA-256 checksum before installing:
+
+| File | SHA-256 |
+| --- | --- |
+| `M4K-Setup-3.2.4-x64.exe` | `b0e31848f22dde5661feb4a09bef9bd83f94542822b22f0522665c0236b6f7eb` |
+| `M4K-Remote-v2.2.apk` | `7abe5f1b021351a1ce8de5d5b0da80791f49781e293b0f781f2275e6dc62d0de` |
+
+On Windows PowerShell, run:
+
+```powershell
+Get-FileHash .\M4K-Setup-3.2.4-x64.exe -Algorithm SHA256
+```
+
+If a checksum does not match exactly, **do not install the file**. Delete it and download it again from the official Releases page.
+
+## Warnings
+
+- **Windows SmartScreen:** Windows may warn about a new or less-common installer. Only continue if you downloaded it from the official Releases page above **and** its SHA-256 checksum matches.
+- **Android sideloading:** Installing the Remote APK outside an app store will prompt Android warnings and may require allowing installs from your browser/files app. Only allow this for the official APK after verifying its checksum, and turn the permission back off afterwards if you no longer need it.
+- **Performance and heat:** NM4K HQ and stacked custom shaders are GPU-heavy. If playback stutters, fans spin up, or the PC gets hot, switch NM4K HQ → Fast → Off and disable individual shader toggles until playback is smooth.
+- **Custom shaders:** Only load `.glsl` shaders from sources you trust, and remove a shader if it causes visual glitches or crashes.
+- **Stream URLs:** Only open stream URLs from sources you trust.
+
+## Security and privacy
+
+- Treat the **6-digit pairing code like a password**. Do not share it, post screenshots containing it, or include it in public issues.
+- Use the Remote only on a **trusted home/private LAN**. Do not port-forward the Remote connection or otherwise expose it to the internet.
+- The Player–Remote connection is a local-network WebSocket connection (`ws://<PC-IP>:9876`); it is designed for your own LAN, not for public or shared Wi-Fi. Avoid pairing on public networks.
+- A paired phone is powerful: it can control playback, episodes, settings, themes and filters, use the touchpad/mouse control, and request screenshots. Only pair phones you own and control, and close the Player (or stop using the Remote) when you are done.
+- If Windows Firewall asks, allow M4K on **private** networks only so the phone can reach the PC; do not allow it on public networks.
+- For builders: never commit signing keystores, keystore passwords, `local.properties`, or other secrets to this repository.
+
+## Live sync (Player ⇄ Remote)
+
+The Remote stays in **live sync** with the Player: now-playing title and artwork, play/pause state, seekbar position, episode list, and settings changes are reflected on the phone as they happen on the PC. Changes made from the phone — themes, player styles, Custom Filters / NM4K preset, subtitle and audio options, and other settings — are applied back to the Player live, so both screens stay in step.
+
+Live sync is separate from **audio sync** (the subtitle/audio delay adjustment in the Player).
+
+If the Remote looks stale or disconnects:
+
+1. Confirm the phone and PC are on the same Wi-Fi/LAN (watch out for guest networks and VPNs).
+2. Pairing is remembered and reconnects automatically even if the PC IP changes; if it does not, re-check the pairing code in **Settings → General → Phone Remote** and pair again.
+3. Allow M4K through Windows Firewall on private networks, then reconnect from the app.
+
+This README, the [live showcase](https://rabbyorton.github.io/M4K/), and the Releases page are kept in sync for current version numbers (Player v3.2.4 / Remote v2.2).
+
+## NM4K upscaling and Custom Filters
+
+**NM4K** is M4K's upscaling/shader preset in **Custom Filters**, available in the Player, in the right-click cascading submenu (Presets / Individual Shaders), and from the Remote:
+
+- **Off** — no NM4K upscaling; lightest on the GPU and best for weak hardware or maximum battery life.
+- **Fast** — balanced quality and performance for everyday watching.
+- **HQ** — highest quality upscaling and sharpening; needs a stronger GPU, especially at higher resolutions.
+
+Individual shader toggles can be combined with a preset, and you can add your own `.glsl` shaders. If HQ causes dropped frames, step down to Fast or Off rather than stacking more shaders.
+
+## Changelog
+
+### 2026-12-21 — Documentation, license, and showcase
+
+- Added the full GNU GPLv3 [LICENSE](LICENSE) with copyright notice for Rabby Orton.
+- Expanded this README with requirements, SHA-256 checksums, warnings, security/privacy guidance, live-sync and NM4K documentation, credits, and this changelog.
+- Updated the showcase page in `docs/m4k-showcase.html`, served live via GitHub Pages.
+
+### Current release — Player v3.2.4 / Remote v2.2
+
+- Player: 12 player styles, themes applied live, episodes/chapters with Skip Opening/Ending and auto-next, subtitle styling and search, audio presets and sync, Color Tuning presets, NM4K Off/Fast/HQ Custom Filters, PiP, screenshot gallery, sleep timer, stream URLs, and customizable shortcuts.
+- Remote: live-synced now playing and seekbar, episode and settings control, themes/styles/filters from the phone, touchpad/mouse control, screenshots to the phone, and sleep timer.
+
+See the [Releases](https://github.com/Rabbyorton/M4K/releases) page for downloadable builds and their checksums.
+
+## Credits
+
+- **Created and maintained by Rabby Orton.**
+- Playback engine: [mpv / libmpv](https://mpv.io/).
+- Desktop app framework: [Electron](https://www.electronjs.org/).
+- Native library bridge: [Koffi](https://koffi.dev/).
+- Windows installer: [NSIS](https://nsis.sourceforge.io/).
+- Android Remote: native Java app built with the Android SDK build-tools (no Gradle).
+- Showcase hosting: GitHub Pages.
+
+Third-party components remain under their own licenses; the M4K license below does not replace them.
+
+## License
+
+Copyright (C) 2026 Rabby Orton.
+
+M4K is free software licensed under the **GNU General Public License v3** — see the full text in [LICENSE](LICENSE). It is distributed WITHOUT ANY WARRANTY, without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
 ### Install
 
 Download `M4K-Setup.exe` from Releases and run it
