@@ -50,8 +50,7 @@ instead of a 1960s-looking.
 ![Settings](docs/screenshots/player-settings.png)
 
 - **More** — PiP, fullscreen, screenshot gallery, sleep timer, Open Stream
-  URL, customizable keyboard shortcuts, default-player registration from
-  Settings, rounded window with soft shadow, fluid rubbery resize
+  URL, customizable keyboard shortcuts.
 
 ### Install
 
@@ -90,8 +89,7 @@ reconnects automatically, even if the PC's IP changes.
   works minimized and with the screen off
 - Background foreground service + media notification, haptic feedback on
   every button (toggle in Settings), same Dark/OLED/Dusk/Light × accent
-  themes as the player, collapsible settings sections, SheetSage2-style
-  bottom sheets
+  themes as the player, collapsible settings sections.
 
 ### Install
 
