@@ -70,7 +70,7 @@ Control M4K Player from your phone over Wi-Fi. Pair once with the code in
 reconnects automatically, even if the PC's IP changes.
 
 <p align="center">
-  <img src="docs/screenshots/remote-main.jpg" width="170" alt="M4K Remote main screen"> <img src="docs/screenshots/remote-episodes.jpg" width="170" alt="M4K Remote episodes"> <img src="docs/screenshots/remote-touchpad.jpg" width="170" alt="M4K Remote touchpad"> <img src="docs/screenshots/remote-settings.jpg" width="170" alt="M4K Remote settings"> <img src="docs/screenshots/remote-player-settings.jpg" width="170" alt="M4K Remote player settings">
+  <img src="docs/screenshots/remote-main.jpg" width="145" alt="M4K Remote main screen"> <img src="docs/screenshots/remote-episodes.jpg" width="145" alt="M4K Remote episodes"> <img src="docs/screenshots/remote-touchpad.jpg" width="145" alt="M4K Remote touchpad"> <img src="docs/screenshots/remote-settings.jpg" width="145" alt="M4K Remote settings"> <img src="docs/screenshots/remote-player-settings.jpg" width="145" alt="M4K Remote player settings">
 </p>
 
 ### Highlights
