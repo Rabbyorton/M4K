@@ -2,8 +2,8 @@
 
 <p align="center"><img src="docs/screenshots/icon.png" width="160" alt="M4K icon"></p>
 
-**M4K Player** is a modern anime video player for Windows, and **M4K Remote**
-is its Android companion app. One project, two apps, same icon, same themes.
+**M4K Player** is a modern video player for Windows, and **M4K Remote**
+is its Android companion app. One project, two apps.
 
 | App | Platform | Version |
 |---|---|---|
@@ -16,7 +16,7 @@ is its Android companion app. One project, two apps, same icon, same themes.
 
 Modern YouTube-style player powered by mpv underneath — proper ASS subtitles,
 chapters, high-quality scaling, and NM4K upscaling, with a clean modern UI
-instead of a 1960s-looking control bar.
+instead of a 1960s-looking.
 
 ![M4K Player main window](docs/screenshots/player-main.png)
 
