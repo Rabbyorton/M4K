@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>M4K</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div id="stage"></div>
+<div id="window-frame"></div>
+
+<div id="welcome" class="hidden">
+  <div class="welcome-card">
+    <img class="logo-img" src="../../assets/icon/m4k-256.png" alt="M4K"><div class="logo">M<span>4K</span></div>
+    <p class="welcome-sub">Drop a video anywhere, or open one</p>
+    <p class="welcome-version">v3.2.4</p>
+    <div class="welcome-actions">
+      <button id="welcome-open" class="primary-btn"><span class="msr">folder_open</span> Open File</button>
+      <button id="welcome-stream" class="secondary-btn"><span class="msr">smart_display</span> Open Stream URL</button>
+    </div>
+    <section id="continue-section" class="hidden">
+      <div class="welcome-section-title">Continue Watching</div>
+      <div id="continue-row"></div>
+    </section>
+    <div id="recent-list"></div>
+  </div>
+</div>
+
+<header id="topbar">
+  <button class="icon-btn" id="btn-back" data-tip="Open file"><span class="msr">arrow_back</span></button>
+  <div class="title-wrap"><div id="title">M4K</div><div id="chapter-name"></div></div>
+  <div class="top-right">
+    <span id="badge-quality" class="badge hidden"></span>
+    <span id="badge-nm4k" class="badge accent hidden">NM4K</span>
+    <span id="clock" class="top-info"></span>
+    <span id="ends-at" class="top-info"></span>
+    <button class="icon-btn win-btn" id="win-min" data-tip="Minimize"><span class="msr">minimize</span></button>
+    <button class="icon-btn win-btn" id="win-max" data-tip="Maximize"><span class="msr">crop_square</span></button>
+    <button class="icon-btn win-btn" id="win-close" data-tip="Close"><span class="msr">close</span></button>
+  </div>
+</header>
+
+<div id="center-controls" class="hidden">
+  <button class="icon-btn center-btn" id="center-rw" data-tip="Back 10s"><span class="msr">replay_10</span></button>
+  <button class="icon-btn center-btn main" id="center-play" data-tip="Play / Pause"><span class="msr">pause</span></button>
+  <button class="icon-btn center-btn" id="center-ff" data-tip="Forward 10s"><span class="msr">forward_10</span></button>
+</div>
+<div id="stats" class="hidden"></div>
+<div id="center-flash" class="hidden"><span class="msr" id="flash-icon">play_arrow</span></div>
+<button id="skip-pill" class="hidden">Skip Opening <span class="msr">skip_next</span></button>
+<div id="next-countdown" class="hidden" role="status">
+  <div class="next-countdown-main">
+    <div class="next-countdown-label">Next episode</div>
+    <div id="next-countdown-title"></div>
+    <div id="next-countdown-time"></div>
+  </div>
+  <button id="next-play-now" class="primary-btn" type="button"><span class="msr">play_arrow</span> Play Now</button>
+  <button id="next-cancel" class="secondary-btn" type="button">Cancel</button>
+</div>
+<div id="buffering" class="hidden"><div class="spinner"></div></div>
+
+<div id="bottom">
+  <div id="seek-wrap">
+    <div id="seek-hover" class="hidden">
+      <div id="seek-thumb-wrap" class="hidden"><img id="seek-thumb" alt=""></div><div id="seek-hover-chapter"></div><div id="seek-hover-time">0:00</div>
+    </div>
+    <div id="seekbar"><div id="seek-buffered"></div><div id="seek-chapters"></div><div id="seek-played"></div><div id="seek-knob"></div></div>
+  </div>
+  <div id="controls">
+    <div class="ctl-group">
+      <button class="icon-btn big" id="btn-play" data-tip="Play / Pause (Space)"><span class="msr">play_arrow</span></button>
+      <button class="icon-btn" id="btn-prev" data-tip="Previous episode"><span class="msr">skip_previous</span></button>
+      <button class="icon-btn" id="btn-rw" data-tip="Back 10s (J)"><span class="msr">replay_10</span></button>
+      <button class="icon-btn" id="btn-ff" data-tip="Forward 10s (L)"><span class="msr">forward_10</span></button>
+      <button class="icon-btn" id="btn-next" data-tip="Next episode"><span class="msr">skip_next</span></button>
+      <div id="volume-group">
+        <button class="icon-btn" id="btn-mute" data-tip="Mute (M)"><span class="msr">volume_up</span></button>
+        <input type="range" id="volume" min="0" max="130" value="100">
+      </div>
+      <div id="time"><span id="time-pos">0:00</span> / <span id="time-dur">0:00</span></div>
+    </div>
+    <div class="ctl-group">
+      <button class="icon-btn" id="btn-subs" data-tip="Subtitles"><span class="msr">subtitles</span></button>
+      <button class="icon-btn" id="btn-audio" data-tip="Audio track"><span class="msr">audiotrack</span></button>
+      <button class="icon-btn" id="btn-loop" data-tip="Loop video"><span class="msr">repeat</span></button>
+      <button class="icon-btn text-btn" id="btn-speed" data-tip="Playback speed">1.0x</button>
+      <button class="icon-btn" id="btn-aspect" data-tip="Aspect &amp; Zoom"><span class="msr">aspect_ratio</span></button>
+      <button class="icon-btn" id="btn-episodes" data-tip="Episodes"><span class="msr">playlist_play</span></button>
+      <button class="icon-btn" id="btn-chapters" data-tip="Chapters"><span class="msr">video_library</span></button>
+      <button class="icon-btn" id="btn-pip" data-tip="Picture-in-picture"><span class="msr">picture_in_picture_alt</span></button>
+      <button class="icon-btn" id="btn-settings" data-tip="Playback Settings"><span class="msr">settings</span></button>
+      <button class="icon-btn" id="btn-more" data-tip="More tools"><span class="msr">more_vert</span></button>
+      <button class="icon-btn big" id="btn-fs" data-tip="Fullscreen (F)"><span class="msr">fullscreen</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="panel" class="hidden"></div>
+<div id="context-menu" class="hidden"></div>
+<div id="context-submenu" class="hidden" role="menu" aria-label="Custom Filters"></div>
+
+<div id="settings-modal" class="hidden">
+  <div class="modal-card">
+    <div class="modal-head"><span class="msr">settings</span><h2>Playback Settings</h2>
+      <button class="icon-btn close-btn" id="settings-close" title="Close (Esc)"><span class="msr">close</span></button></div>
+    <div class="modal-tabs" id="settings-tabs"></div>
+    <div class="modal-body" id="settings-body"></div>
+  </div>
+</div>
+
+<div id="stream-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="stream-title">
+  <form class="stream-card" id="stream-form">
+    <div class="modal-head stream-head"><span class="msr">smart_display</span><h2 id="stream-title">Open Stream URL</h2>
+      <button class="icon-btn close-btn" id="stream-close" type="button" title="Close (Esc)"><span class="msr">close</span></button></div>
+    <p class="stream-desc">Paste an internet video or live-stream link. M4K will play it directly.</p>
+    <label class="stream-label" for="stream-url">Stream URL</label>
+    <input id="stream-url" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"
+      placeholder="https://example.com/live.m3u8">
+    <div id="stream-error" class="stream-error hidden" role="alert"></div>
+    <div class="stream-actions">
+      <button id="stream-cancel" class="secondary-btn" type="button">Cancel</button>
+      <button id="stream-play" class="primary-btn" type="submit"><span class="msr">play_arrow</span> Play Stream</button>
+    </div>
+    <p class="stream-hint">Shortcut: Ctrl+O</p>
+  </form>
+</div>
+
+<div id="toast" class="hidden"><img id="toast-thumb" class="hidden" alt=""><span id="toast-text"></span></div>
+<div class="resize-handle" data-edge="n"></div><div class="resize-handle" data-edge="s"></div>
+<div class="resize-handle" data-edge="w"></div><div class="resize-handle" data-edge="e"></div>
+<div class="resize-handle corner" data-edge="nw"></div><div class="resize-handle corner" data-edge="ne"></div>
+<div class="resize-handle corner" data-edge="sw"></div><div class="resize-handle corner" data-edge="se"></div>
+
+<script src="../shared.js"></script>
+<script src="app.js"></script>
+</body></html>

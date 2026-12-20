@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1D4E79"/>
+      <stop offset="0.55" stop-color="#12365A"/>
+      <stop offset="1" stop-color="#0B2138"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tv"><rect x="2.5" y="8" width="103" height="76" rx="13"/></clipPath>
+  </defs>
+  <!-- stand: minimal padding, icon fills the canvas -->
+  <rect x="46" y="83" width="16" height="10" rx="2.5" fill="#1D3A4F"/>
+  <rect x="24" y="93" width="60" height="7" rx="3.5" fill="#7DB4EA"/>
+  <!-- TV body, transparent outside, bold outline -->
+  <rect x="2.5" y="8" width="103" height="76" rx="13" fill="url(#body)"/>
+  <g clip-path="url(#tv)"><rect x="2.5" y="8" width="103" height="38" fill="url(#sheen)"/></g>
+  <rect x="2.5" y="8" width="103" height="76" rx="13" fill="none" stroke="#8FC3F2" stroke-width="3"/>
+  <!-- clean bold play triangle: rounded corners from round line-join, NO corner dots -->
+  <path d="M43 30 L74 46 L43 62 Z" fill="#D6EEFF" stroke="#D6EEFF"
+        stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
