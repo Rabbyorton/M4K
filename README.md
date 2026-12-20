@@ -1,5 +1,7 @@
 # M4K — Player + Remote
 
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE) [Third-party notices](THIRD-PARTY-NOTICES.txt)
+
 <p align="center"><img src="docs/screenshots/icon.png" width="160" alt="M4K icon"></p>
 
 A beautiful, highly customizable video player for Windows, with a full remote control for your Android phone. Designed for anime, made for everyone.
