@@ -12,8 +12,8 @@ Anime lovers get the details they care about: styled subtitles, custom fonts, sh
 
 | App | Platform | Version |
 |---|---|---|
-| M4K Player | Windows 11 (x64) | v3.2.4 |
-| M4K Remote | Android | v2.2 |
+| M4K Player | Windows 10 or 11, 64-bit | v3.2.4 |
+| M4K Remote | Android 8.0 or newer | v2.2 |
 
 ---
 
@@ -63,8 +63,8 @@ chapters, high-quality scaling, and NM4K upscaling, with a clean modern UI.
 
 | Component | Requirement |
 | --- | --- |
-| M4K Player | Windows 11 (x64), current release **v3.2.4** |
-| M4K Remote | Android phone, current release **v2.2** |
+| M4K Player | Windows 10 or 11, 64-bit, current release **v3.2.4** |
+| M4K Remote | Android 8.0 or newer phone, current release **v2.2** |
 | Remote connection | Phone and PC on the **same Wi-Fi / local network (LAN)** |
 | Graphics | A capable GPU is recommended for NM4K **HQ**, HDR styles, ambient mode, and other shaders. Use NM4K **Fast** or **Off** on weaker or integrated graphics. |
 | Downloads | Player installer is about 81.8 MB; Remote APK is about 2.44 MB |
@@ -92,7 +92,7 @@ If a checksum does not match exactly, **do not install the file**. Delete it and
 
 ## Warnings
 
-- **Windows SmartScreen:** Windows may warn about a new or less-common installer. Only continue if you downloaded it from the official Releases page above **and** its SHA-256 checksum matches.
+- **Windows SmartScreen:** M4K is not code-signed with a commercial certificate, so Windows SmartScreen may show an "unknown publisher" warning (More info → Run anyway). Only continue if you downloaded it from the official Releases page above **and** its SHA-256 checksum matches.
 - **Android sideloading:** Installing the Remote APK outside an app store will prompt Android warnings and may require allowing installs from your browser/files app. Only allow this for the official APK after verifying its checksum, and turn the permission back off afterwards if you no longer need it.
 - **Performance and heat:** NM4K HQ and stacked custom shaders are GPU-heavy. If playback stutters, fans spin up, or the PC gets hot, switch NM4K HQ → Fast → Off and disable individual shader toggles until playback is smooth.
 - **Custom shaders:** Only load `.glsl` shaders from sources you trust, and remove a shader if it causes visual glitches or crashes.
@@ -123,7 +123,7 @@ This README, the [live showcase](https://rabbyorton.github.io/M4K/), and the Rel
 
 ## NM4K upscaling and Custom Filters
 
-**NM4K** is M4K's upscaling/shader preset in **Custom Filters**, available in the Player, in the right-click cascading submenu (Presets / Individual Shaders), and from the Remote:
+**NM4K** is M4K's Anime4K-style shader upscaling preset in **Custom Filters**, available in the Player, in the right-click cascading submenu (Presets / Individual Shaders), and from the Remote:
 
 - **Off** — no NM4K upscaling; lightest on the GPU and best for weak hardware or maximum battery life.
 - **Fast** — balanced quality and performance for everyday watching.
@@ -149,7 +149,7 @@ See the [Releases](https://github.com/Rabbyorton/M4K/releases) page for download
 ## Credits
 
 - **Created and maintained by Rabby Orton.**
-- Playback engine: [mpv / libmpv](https://mpv.io/).
+- Playback engine: [mpv / libmpv](https://mpv.io/), which uses [FFmpeg](https://ffmpeg.org/) for decoding. mpv is free software licensed under GPLv2 or later (libmpv may be LGPL depending on build).
 - Desktop app framework: [Electron](https://www.electronjs.org/).
 - Native library bridge: [Koffi](https://koffi.dev/).
 - Windows installer: [NSIS](https://nsis.sourceforge.io/).
