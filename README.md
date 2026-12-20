@@ -2,8 +2,13 @@
 
 <p align="center"><img src="docs/screenshots/icon.png" width="160" alt="M4K icon"></p>
 
-**M4K Player** is a modern video player for Windows, and **M4K Remote**
-is its Android companion app. One project, two apps.
+A beautiful, highly customizable video player for Windows, with a full remote control for your Android phone. Designed for anime, made for everyone.
+
+M4K is a fast video player built on the mpv engine. It plays virtually any video or audio format you throw at it, and it's polished for binge-watching: open one episode and M4K builds the playlist from the same folder, remembers where you stopped, and moves on to the next one. Then sit back and control everything from your phone.
+
+## Made for anime, great for everything
+
+Anime lovers get the details they care about: styled subtitles, custom fonts, shaders, episode lists and auto-next. But nothing is locked to anime. Movies, TV shows, home videos, music and network streams all play with the same smooth engine and the same clean interface.
 
 | App | Platform | Version |
 |---|---|---|
