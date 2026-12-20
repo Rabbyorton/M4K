@@ -15,8 +15,7 @@ is its Android companion app. One project, two apps.
 ## M4K Player (Windows)
 
 Modern YouTube-style player powered by mpv underneath — proper ASS subtitles,
-chapters, high-quality scaling, and NM4K upscaling, with a clean modern UI
-instead of a 1960s-looking.
+chapters, high-quality scaling, and NM4K upscaling, with a clean modern UI.
 
 ![M4K Player main window](docs/screenshots/player-main.png)
 
@@ -54,7 +53,7 @@ instead of a 1960s-looking.
 
 ### Install
 
-Download `M4K-Setup-v3.2.4.zip` from Releases, unzip, run `M4K-Setup.exe`
+Download `M4K-Setup.exe` from Releases and run it
 (per-user install, no admin). Settings are preserved on upgrade.
 To make double-clicking any video open M4K: **Settings → General →
 Default Player → Make M4K Default Player**, then pick M4K once in the
@@ -65,7 +64,7 @@ Windows Default Apps page.
 ## M4K Remote (Android)
 
 Control M4K Player from your phone over Wi-Fi. Pair once with the code in
-**Player Settings → General → Phone Remote** — it is remembered forever and
+**Player Settings → General → Phone Remote** — it is remembered and
 reconnects automatically, even if the PC's IP changes.
 
 <p align="center">
