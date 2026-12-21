@@ -42,11 +42,13 @@ rem Append dex into the apk zip (jar tool ships with the JDK)
 "%JAVA_HOME%\bin\jar.exe" uf build\app-unsigned.apk -C build\dex classes.dex || exit /b 1
 "%BT%\zipalign.exe" -f -p 4 build\app-unsigned.apk build\app-aligned.apk || exit /b 1
 
+if not defined M4K_KEYSTORE_PASS set /p "M4K_KEYSTORE_PASS=Enter M4K keystore password: "
+if not defined M4K_KEYSTORE_PASS (echo M4K_KEYSTORE_PASS is required. & exit /b 1)
 echo == sign ==
 if not exist m4kremote.keystore (
-  keytool -genkeypair -keystore m4kremote.keystore -alias m4kremote -keyalg RSA -keysize 2048 -validity 10000 -storepass m4kremotepass -keypass m4kremotepass -dname "CN=M4K Remote, O=Rabby Bhai, C=BD" || exit /b 1
+  keytool -genkeypair -keystore m4kremote.keystore -alias m4kremote -keyalg RSA -keysize 2048 -validity 10000 -storepass "%M4K_KEYSTORE_PASS%" -keypass "%M4K_KEYSTORE_PASS%" -dname "CN=M4K Remote, O=Rabby Bhai, C=BD" || exit /b 1
 )
-"%BT%\apksigner.bat" sign --ks m4kremote.keystore --ks-pass pass:m4kremotepass --key-pass pass:m4kremotepass --out ..\dist\M4K-Remote-v2.2.apk build\app-aligned.apk || exit /b 1
+"%BT%\apksigner.bat" sign --ks m4kremote.keystore --ks-pass env:M4K_KEYSTORE_PASS --key-pass env:M4K_KEYSTORE_PASS --out ..\dist\M4K-Remote-v2.2.apk build\app-aligned.apk || exit /b 1
 "%BT%\apksigner.bat" verify --print-certs ..\dist\M4K-Remote-v2.2.apk || exit /b 1
 "%BT%\aapt2.exe" dump badging ..\dist\M4K-Remote-v2.2.apk | findstr /b "package"
 dir ..\dist\M4K-Remote-v2.2.apk
