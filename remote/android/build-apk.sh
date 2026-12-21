@@ -34,15 +34,24 @@ cp build/base.apk build/app-unsigned.apk
 (cd build/dex && zip -q ../app-unsigned.apk classes*.dex)
 $BT/zipalign -f -p 4 build/app-unsigned.apk build/app-aligned.apk
 
+if [ -z "$M4K_KEYSTORE_PASS" ]; then
+  read -r -s -p "Enter M4K keystore password: " M4K_KEYSTORE_PASS
+  echo
+fi
+if [ -z "$M4K_KEYSTORE_PASS" ]; then
+  echo "M4K_KEYSTORE_PASS is required" >&2
+  exit 1
+fi
+export M4K_KEYSTORE_PASS
 echo "== sign =="
 if [ ! -f m4kremote.keystore ]; then
   keytool -genkeypair -keystore m4kremote.keystore -alias m4kremote \
     -keyalg RSA -keysize 2048 -validity 10000 \
-    -storepass m4kremotepass -keypass m4kremotepass \
+    -storepass "$M4K_KEYSTORE_PASS" -keypass "$M4K_KEYSTORE_PASS" \
     -dname "CN=M4K Remote, O=Rabby Bhai, C=BD"
 fi
-$BT/apksigner sign --ks m4kremote.keystore --ks-pass pass:m4kremotepass \
-  --key-pass pass:m4kremotepass --out ../dist/M4K-Remote-v2.2.apk build/app-aligned.apk
+$BT/apksigner sign --ks m4kremote.keystore --ks-pass env:M4K_KEYSTORE_PASS \
+  --key-pass env:M4K_KEYSTORE_PASS --out ../dist/M4K-Remote-v2.2.apk build/app-aligned.apk
 $BT/apksigner verify --print-certs ../dist/M4K-Remote-v2.2.apk | head -3
 $BT/aapt2 dump badging ../dist/M4K-Remote-v2.2.apk | head -4
 ls -la ../dist/M4K-Remote-v2.2.apk
